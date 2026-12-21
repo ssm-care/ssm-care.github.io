@@ -1,1391 +1,540 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSM Care — Calm Elder Companionship &amp; Family Updates in Chennai</title>
-  <meta name="description" content="Secular, non-clinical elder companionship in Chennai. Weekly check-in calls anywhere in Chennai and living-room visits in SSM Nagar with 2-minute WhatsApp voice-note updates." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSM Care — Daytime Wellness Calls &amp; Care Coordination in South Chennai</title>
+  <meta name="description" content="Warm, unhurried daytime wellness calls in Tamil or English and diabetes checkup coordination for NRI parents in Selaiyur, New Perungalathur, Tambaram, and SSM Nagar.">
+  <link rel="canonical" href="https://ssm-care.github.io/">
+  <meta property="og:title" content="SSM Care — Daytime Wellness Calls &amp; Care Coordination in South Chennai">
+  <meta property="og:description" content="Warm check-ins in Tamil or English paired with 30/60/90-day lab tracking, pre-visit vendor ID checks, and structured WhatsApp updates.">
+  <meta property="og:url" content="https://ssm-care.github.io/">
+  <meta property="og:type" content="website">
   <style>
     :root {
-      --bg-sand: #FAF8F5;
-      --bg-sage: #F4F7F4;
-      --card-white: #FFFFFF;
-      --sage-deep: #1B2C20;
-      --sage-card: #223527;
-      --sage-mid: #3A5A44;
-      --sage-soft: #E3EBE4;
-      --sand-dark: #2A251F;
-      --sand-muted: #5C554C;
-      --footer-brown: #2A251F;
-      --border-soft: #E2DFD7;
-      --accent-warm: #8C6239;
-      --radius-lg: 16px;
-      --radius-md: 10px;
-      --shadow-soft: 0 8px 24px rgba(27, 44, 32, 0.06);
+      --bg: #f8f9f6;
+      --surface: #ffffff;
+      --surface-alt: #eef2ec;
+      --text: #1c2621;
+      --muted: #4f5e56;
+      --accent: #1d5c46;
+      --accent-dark: #144332;
+      --accent-soft: #e3f0ea;
+      --border: #d5ddd7;
+      --warn-bg: #fdf3f2;
+      --warn-border: #d98880;
+      --warn-text: #7b241c;
+      --radius: 12px;
+      --max: 1080px;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-sand);
-      color: var(--sand-dark);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-
-    h1, h2, h3, .serif {
-      font-family: Georgia, "Times New Roman", Times, serif;
-      color: var(--sage-deep);
-      line-height: 1.25;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Header */
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
     header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(250, 248, 245, 0.95);
+      z-index: 20;
+      background: rgba(248, 249, 246, 0.96);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border);
     }
-
-    .nav-wrap {
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
+      gap: 16px;
+      padding: 14px 0;
+      flex-wrap: wrap;
     }
-
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.45rem;
+      gap: 9px;
       font-weight: 700;
-      color: var(--sage-deep);
+      font-size: 1.15rem;
+      color: var(--text);
     }
-
-    .nav-links {
-      display: flex;
-      gap: 22px;
-      font-size: 0.94rem;
-      color: var(--sand-muted);
-    }
-
-    .nav-links a:hover {
-      color: var(--sage-deep);
-    }
-
+    .brand:hover { text-decoration: none; }
+    .brand-accent { color: var(--accent); }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; font-size: 0.94rem; }
+    .nav-links a:not(.btn) { color: var(--muted); font-weight: 500; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      border: none;
+      transition: background 0.15s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background-color: var(--sage-deep);
-      color: #FFFFFF;
-      box-shadow: 0 4px 14px rgba(27, 44, 32, 0.18);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--sage-mid);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--sage-deep);
-      border: 1.5px solid var(--sage-deep);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--sage-soft);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 60px 0 54px;
-      background: linear-gradient(180deg, var(--bg-sage) 0%, var(--bg-sand) 100%);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .pill-badge {
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-dark); color: #ffffff; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--accent); border-color: var(--accent); }
+    .btn-secondary:hover { background: var(--accent-soft); text-decoration: none; }
+    .hero { padding: 54px 0 42px; }
+    .eyebrow {
       display: inline-block;
-      background-color: var(--sage-soft);
-      color: var(--sage-deep);
-      font-size: 0.82rem;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
       font-weight: 600;
-      letter-spacing: 0.03em;
-      padding: 6px 14px;
+      font-size: 0.85rem;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 18px;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 3.8vw, 2.8rem);
-      margin-bottom: 18px;
-    }
-
-    .hero-sub {
-      font-size: 1.08rem;
-      color: var(--sand-muted);
-      margin-bottom: 26px;
-      max-width: 600px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      font-size: 0.88rem;
-      color: var(--sage-deep);
-      font-weight: 500;
-    }
-
-    .trust-strip span::before {
-      content: "✓ ";
-      color: var(--sage-mid);
-      font-weight: 700;
-    }
-
-    .hero-card {
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .hero-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-    }
-
-    .audience-box {
-      padding: 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-sage);
-      margin-bottom: 12px;
-    }
-
-    .audience-box:last-child {
-      margin-bottom: 0;
-      background-color: var(--bg-sand);
-      border: 1px solid var(--border-soft);
-    }
-
-    .audience-title {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--sage-deep);
-      margin-bottom: 4px;
-    }
-
-    .audience-desc {
-      font-size: 0.88rem;
-      color: var(--sand-muted);
-    }
-
-    /* Section Generic */
-    section {
-      padding: 64px 0;
-    }
-
-    .section-alt {
-      background-color: var(--bg-sage);
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 42px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.2rem);
-      margin-bottom: 12px;
-    }
-
-    .section-head p {
-      color: var(--sand-muted);
-      font-size: 1.02rem;
-    }
-
-    /* How It Works */
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .info-card {
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .info-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    .info-card p {
-      font-size: 0.94rem;
-      color: var(--sand-muted);
-    }
-
-    /* Interactive WhatsApp Sample */
-    .sample-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .tab-bar {
-      display: flex;
-      background-color: var(--sage-soft);
-      padding: 6px;
-      gap: 6px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--sage-deep);
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background-color: var(--card-white);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-
-    .wa-mock {
-      padding: 24px;
-      background-color: #EFEAE2;
-    }
-
-    .wa-bubble {
-      background-color: #FFFFFF;
-      border-radius: 12px;
-      padding: 18px;
-      max-width: 580px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-      font-size: 0.93rem;
-      color: #1F2C33;
-    }
-
-    .wa-meta {
-      font-size: 0.78rem;
-      color: #667781;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .audio-pill {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background-color: #F0F4F1;
-      border: 1px solid #D5E2D7;
-      border-radius: 999px;
-      padding: 10px 16px;
-      margin: 12px 0;
-    }
-
-    .play-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background-color: var(--sage-mid);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
-      flex-shrink: 0;
-    }
-
-    .wave-bar {
-      flex: 1;
-      height: 6px;
-      background: repeating-linear-gradient(
-        90deg,
-        var(--sage-mid) 0px,
-        var(--sage-mid) 3px,
-        transparent 3px,
-        transparent 6px
-      );
-      opacity: 0.65;
-    }
-
-    .wa-time {
-      text-align: right;
-      font-size: 0.74rem;
-      color: #667781;
-      margin-top: 8px;
-    }
-
-    /* Pricing */
-    .billing-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 34px;
-    }
-
-    .toggle-pill {
-      display: inline-flex;
-      background: var(--sage-soft);
-      padding: 5px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-    }
-
-    .toggle-option {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: none;
-      background: transparent;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--sage-deep);
-      cursor: pointer;
-    }
-
-    .toggle-option.active {
-      background: var(--sage-deep);
-      color: #FFFFFF;
-    }
-
-    .save-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent-warm);
-      background: #F6ECE1;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      align-items: stretch;
-    }
-
-    .price-card {
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 28px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-    }
-
-    .price-card.featured {
-      border: 2px solid var(--sage-mid);
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FBF8 100%);
-    }
-
-    .popular-ribbon {
-      position: absolute;
-      top: -13px;
-      left: 24px;
-      background: var(--sage-mid);
-      color: #FFFFFF;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
-    }
-
-    .zone-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-warm);
-      margin-bottom: 6px;
-    }
-
-    .price-card h3 {
-      font-size: 1.3rem;
-      margin-bottom: 10px;
-    }
-
-    .price-amount {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--sage-deep);
-      margin: 10px 0 4px;
-    }
-
-    .price-period {
-      font-size: 0.86rem;
-      color: var(--sand-muted);
-      margin-bottom: 18px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 24px;
-      font-size: 0.92rem;
-      color: var(--sand-dark);
-    }
-
-    .feature-list li {
-      padding: 7px 0 7px 14px;
-      border-bottom: 1px solid #F1EFEA;
-      position: relative;
-      display: block;
-    }
-
-    .feature-list li::before {
-      content: "•";
-      color: var(--sage-mid);
-      font-weight: 900;
-      position: absolute;
-      left: 0;
-    }
-
-    /* Dark Green Service Hours, Holidays & Zero-Loss Banner */
-    .dark-hours-banner {
-      margin-top: 38px;
-      background-color: var(--sage-deep);
-      color: #E8EFEA;
-      border-radius: var(--radius-lg);
-      padding: 32px 30px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .dark-hours-banner h3 {
-      color: #FFFFFF;
-      font-size: 1.3rem;
-      margin-bottom: 22px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hours-cols {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-    }
-
-    .hours-col h4 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 8px;
-    }
-
-    .hours-col p {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: #D2DFD6;
-    }
-
-    .hours-col strong {
-      color: #FFFFFF;
-    }
-
-    /* About SSM Care Section */
-    .about-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    .about-wrap h2 {
-      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-      margin-bottom: 18px;
-    }
-
-    .about-wrap p {
-      font-size: 1.06rem;
-      color: var(--sand-dark);
-      margin-bottom: 18px;
-    }
-
-    .about-quote {
-      border-left: 4px solid var(--sage-mid);
-      padding: 6px 0 6px 22px;
-      margin: 26px 0;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      line-height: 1.55;
-      color: var(--sage-deep);
-    }
-
-    /* Safety Boundaries */
-    .boundaries-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .bound-box {
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-    }
-
-    .bound-box h3 {
-      font-size: 1.18rem;
       margin-bottom: 14px;
     }
-
-    .bound-list {
-      list-style: none;
-      font-size: 0.93rem;
-      color: var(--sand-muted);
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.18; margin: 0 0 16px; max-width: 24ch; }
+    .lead { font-size: 1.08rem; color: var(--muted); max-width: 62ch; margin: 0 0 22px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .founder-strip {
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 14px;
+      display: inline-block;
+      margin-bottom: 18px;
     }
-
-    .bound-list li {
-      margin-bottom: 10px;
-      padding-left: 22px;
-      position: relative;
+    .trust-strip { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
+    section { padding: 44px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.65rem; margin: 0 0 10px; line-height: 1.25; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
+    .section-sub { color: var(--muted); max-width: 64ch; margin: 0 0 26px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
     }
-
-    .bound-list.do li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--sage-mid);
-      font-weight: 700;
-    }
-
-    .bound-list.dont li::before {
-      content: "✕";
-      position: absolute;
-      left: 0;
-      color: #9E4747;
-      font-weight: 700;
-    }
-
-    /* FAQ Section */
-    .faq-list {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .faq-item {
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: 0 2px 10px rgba(27, 44, 32, 0.03);
-    }
-
-    .faq-question {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 18px 22px;
-      text-align: left;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--sage-deep);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .faq-arrow {
-      font-size: 0.85rem;
-      color: var(--sage-mid);
-      transition: transform 0.2s ease;
-    }
-
-    .faq-item.closed .faq-arrow {
-      transform: rotate(-90deg);
-    }
-
-    .faq-answer {
-      padding: 0 22px 18px;
-      font-size: 0.94rem;
-      color: var(--sand-muted);
-      line-height: 1.65;
-    }
-
-    .faq-item.closed .faq-answer {
-      display: none;
-    }
-
-    /* Booking / Inquiry Form */
-    .inquiry-card {
-      max-width: 680px;
-      margin: 0 auto;
-      background: var(--card-white);
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-size: 0.88rem;
+    .card.featured { border-color: var(--accent); box-shadow: 0 6px 20px rgba(29, 92, 70, 0.08); }
+    .step-tag { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin-bottom: 6px; }
+    .price { font-size: 1.7rem; font-weight: 700; margin: 10px 0 4px; }
+    .price span { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
+    .couple-note { font-size: 0.88rem; color: var(--accent-dark); font-weight: 600; margin-bottom: 12px; }
+    ul.clean { padding-left: 18px; margin: 10px 0 18px; }
+    ul.clean li { margin-bottom: 8px; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--sage-deep);
+      color: var(--muted);
+      cursor: pointer;
     }
-
+    .tab-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .wa-box {
+      background: #e9f5ee;
+      border: 1px solid #b9d9c7;
+      border-radius: var(--radius);
+      padding: 20px;
+      max-width: 720px;
+    }
+    .wa-panel { display: none; }
+    .wa-panel.active { display: block; }
+    .note-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-top: 20px;
+      font-size: 0.94rem;
+    }
+    .red-card-preview {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-left: 5px solid #b03a2e;
+      color: var(--warn-text);
+      padding: 18px 20px;
+      border-radius: 10px;
+      margin-top: 22px;
+      font-size: 0.93rem;
+    }
+    .red-card-preview h3 { color: var(--warn-text); margin-bottom: 6px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+    }
+    summary { font-weight: 600; cursor: pointer; }
+    form.intake { display: grid; gap: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
     input, select, textarea {
-      padding: 11px 14px;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 0.95rem;
-      background-color: var(--bg-sand);
-      color: var(--sand-dark);
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font: inherit;
+      background: #ffffff;
+      color: var(--text);
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: 2px solid var(--sage-mid);
-      background-color: #FFFFFF;
-    }
-
-    /* Contact Info Strip + Dark Footer */
-    .contact-band {
-      background-color: var(--sage-deep);
-      padding: 36px 20px 10px;
-    }
-
-    .contact-card {
-      max-width: 1000px;
-      margin: 0 auto;
-      background-color: var(--sage-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-lg);
-      padding: 26px 30px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .contact-col .c-label {
-      font-size: 0.82rem;
-      color: #B4C6B9;
-      margin-bottom: 5px;
-    }
-
-    .contact-col .c-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1.45;
-    }
-
     footer {
-      background-color: var(--footer-brown);
-      color: #D8D2C9;
-      padding: 44px 20px;
-      text-align: center;
-      font-size: 0.92rem;
-    }
-
-    .footer-brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      margin-bottom: 12px;
-    }
-
-    .footer-tagline {
-      max-width: 580px;
-      margin: 0 auto 22px;
-      line-height: 1.6;
-      color: #E2DDD5;
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 22px;
-      font-size: 0.92rem;
-      color: #FFFFFF;
-    }
-
-    .footer-nav a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-boundaries {
-      font-size: 0.85rem;
-      color: #B9B2A8;
-      margin-bottom: 8px;
-    }
-
-    .footer-copy {
-      font-size: 0.82rem;
-      color: #9C958B;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid,
-      .cards-3,
-      .pricing-grid,
-      .hours-cols,
-      .boundaries-grid,
-      .contact-card {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 0.9rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation with Botanical Leaf Logo -->
   <header>
-    <div class="container nav-wrap">
-      <a href="#" class="brand" aria-label="SSM Care Home">
-        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://w3.org" aria-hidden="true">
-          <path d="M7 27C10 21 15 14 25 6" stroke="#3A5A44" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M12 20C8 19 6 15 7 12C11 12 13 15 12 20Z" fill="#7CB342"/>
-          <path d="M17 14C13 13 12 9 13 6C17 6 19 10 17 14Z" fill="#8BC34A"/>
-          <path d="M15 18C19 19 23 17 24 14C20 13 17 14 15 18Z" fill="#689F38"/>
-          <path d="M20 12C23 13 26 11 27 8C24 7 21 9 20 12Z" fill="#9CCC65"/>
+    <div class="container nav">
+      <a class="brand" href="https://ssm-care.github.io/">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="#1d5c46"/>
+          <path d="M7.5 12.2L12 8.2L16.5 12.2V16.2C16.5 16.6 16.2 17 15.7 17H8.3C7.8 17 7.5 16.6 7.5 16.2V12.2Z" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M10.4 17V13.8H13.6V17" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
         </svg>
-        <span>SSM Care</span>
+        <span>SSM <span class="brand-accent">Care</span></span>
       </a>
-      <nav class="nav-links">
-        <a href="#pricing">Plans &amp; Pricing</a>
-        <a href="#whatsapp-sample">Sample Update</a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works">How It Works</a>
+        <a href="#updates">Family Updates</a>
+        <a href="#plans">Plans &amp; Pricing</a>
         <a href="#about">About</a>
+        <a href="#safety">Safety Boundaries</a>
         <a href="#faq">FAQ</a>
+        <a class="btn btn-primary" href="#intro">Free 10-Min Intro</a>
       </nav>
-      <a href="#start" class="btn btn-primary">Book Free Intro</a>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="pill-badge">SSM Nagar Visits &bull; Chennai-Wide Check-In Calls</span>
-        <h1>Calm companionship for your parents in Chennai—and clear peace of mind for you.</h1>
-        <p class="hero-sub">
-          Secular, non-clinical conversations that match your parent’s natural mood and pace, followed by a calm 2-minute WhatsApp voice note and summary after every session.
-        </p>
-        <div class="hero-actions">
-          <a href="#start" class="btn btn-primary">Start with a Free 10-Min Intro</a>
-          <a href="#pricing" class="btn btn-outline">View Simple Plans</a>
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="container">
+        <div class="eyebrow">Selaiyur &bull; New Perungalathur &bull; Tambaram &bull; SSM Nagar</div>
+        <h1>Daytime wellness calls &amp; diabetes checkup coordination for NRI parents in South Chennai.</h1>
+        <p class="lead">Warm, unhurried check-ins in Tamil or English&mdash;paired with 30/60/90-day lab tracking, pre-visit vendor ID checks, and structured WhatsApp updates so you never have to rely only on &ldquo;I&#39;m fine.&rdquo;</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#intro">Start with a Free 10-Min Intro</a>
+          <a class="btn btn-secondary" href="#plans">View Simple Plans</a>
+        </div>
+        <div class="founder-strip">
+          Led locally by <strong>Sathyakandan</strong> in the Selaiyur&ndash;Tambaram pod &bull; Capped at <strong>12 households per pod</strong> so every morning call stays unhurried.
         </div>
         <div class="trust-strip">
-          <span>Companionship, not caregiving</span>
-          <span>Covers up to 2 parents free</span>
-          <span>Pause or cancel anytime</span>
+          <span>&#10003; Mon&ndash;Sat, 8:00 AM &ndash; 6:30 PM IST</span>
+          <span>&#10003; Direct UPI to providers (zero markup)</span>
+          <span>&#10003; Covers up to 2 parents at one address</span>
         </div>
       </div>
+    </section>
 
-      <div class="hero-card">
-        <h3>Built for Two Journeys</h3>
-        <div class="audience-box">
-          <div class="audience-title">For NRI &amp; Out-of-Station Families</div>
-          <div class="audience-desc">
-            A dependable local presence in Chennai who listens without rushing and sends you an honest 2-minute voice note—so you never have to rely only on "I'm fine."
+    <section id="how-it-works">
+      <div class="container">
+        <h2>Warm Daily Rhythm, Structured Care Tracking</h2>
+        <p class="section-sub">Built for independent seniors (ages 65&ndash;82) in Selaiyur, New Perungalathur, Tambaram, and SSM Nagar&mdash;and their NRI or out-of-station children across US, UK, Singapore, UAE, and Bengaluru.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-tag">Step 1 &bull; Onboarding</div>
+            <h3>Welcome Call &amp; Red Emergency Card</h3>
+            <p>We host a 10-minute welcome call with you and your parent, set up your printed Red Emergency Card (108, 24/7 ambulance, two local backup contacts, apartment security, and doctor), and log 30/60/90-day lab and refill dates.</p>
+          </div>
+          <div class="card">
+            <div class="step-tag">Step 2 &bull; Daytime Rhythm</div>
+            <h3>Warm Calls &amp; Fasting Lab Protocol</h3>
+            <p>Unhurried 5&ndash;10 minute check-ins in Tamil or English log sleep, mood, appetite, and tablet intake&mdash;plus 7:30 AM technician ID checks and 8:30 AM Breakfast Check Calls on every scheduled fasting blood test.</p>
+          </div>
+          <div class="card">
+            <div class="step-tag">Step 3 &bull; Family Updates</div>
+            <h3>WhatsApp Audits &amp; Monthly Pulse PDF</h3>
+            <p>Approve paid bookings with a timestamped &ldquo;WhatsApp YES,&rdquo; receive 30-minute post-visit audit updates and lab PDFs, and get a 1-Page Monthly Parent Wellness Pulse PDF on the last working day.</p>
           </div>
         </div>
-        <div class="audience-box">
-          <div class="audience-title">For Independent Chennai Seniors</div>
-          <div class="audience-desc">
-            Unhurried, respectful company in your own living room (SSM Nagar) or a warm weekly phone chat anywhere in Chennai—strictly on your schedule and comfort.
+
+        <div class="red-card-preview">
+          <h3>Sample Printed Red Emergency Card (Kept Near the Home Phone / Fridge)</h3>
+          <p style="margin:0;"><strong>1. Medical Emergency:</strong> Dial <strong>108</strong> or nearest 24/7 hospital ambulance immediately &bull; <strong>2. Local Backup Contacts:</strong> Neighbor / Relative #1 &amp; #2 + Apartment Gate Intercom &bull; <strong>3. Family Physician &amp; Preferred Hospital:</strong> Direct numbers &amp; blood group notes &bull; <strong>4. Daytime Coordination Desk:</strong> SSM Care (+91 87540 30481, Mon&ndash;Sat, 8:00 AM &ndash; 6:30 PM IST).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates">
+      <div class="container">
+        <h2>See What You Receive on WhatsApp</h2>
+        <p class="section-sub">Every update matches our daily SOP checkpoints&mdash;keeping time-zone reading clear, actionable, and free of guesswork.</p>
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="lab">Fasting Lab &amp; 8:30 AM Breakfast Check</button>
+          <button class="tab-btn" type="button" data-tab="escort">Hospital Escort Checkpoints</button>
+          <button class="tab-btn" type="button" data-tab="pulse">Monthly Wellness Pulse PDF</button>
+        </div>
+        <div class="wa-box">
+          <div class="wa-panel active" id="tab-lab">
+            <h3>SSM Care &bull; Fasting Test &amp; 8:30 AM Breakfast Check (Selaiyur / New Perungalathur / Tambaram / SSM Nagar)</h3>
+            <p><strong>7:38 AM Doorstep Verification:</strong> Verified your Tier-1 lab technician&#39;s photo ID and shared the verification card with you and Uncle before entry. Confirmed fasting status (water only).</p>
+            <p><strong>8:35 AM Breakfast Check Call:</strong> Called 30 minutes after sample collection. Uncle confirmed the technician was polite and that he ate breakfast and took his morning tablets.</p>
+            <p><strong>Direct Payment &amp; Routing:</strong> Official lab UPI link shared above (paid directly by family). Digital PDF report will be forwarded to you and your Tier-1 doctor as soon as released.</p>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works -->
-  <section id="how-it-works">
-    <div class="container">
-      <div class="section-head">
-        <h2>Natural-Flow Companionship, Zero Scripts</h2>
-        <p>Every session adapts to your parent’s energy in mind, body, and situation—never a rigid checklist or intrusive surveillance.</p>
-      </div>
-
-      <div class="cards-3">
-        <div class="info-card">
-          <h3>1. 2-Minute Warm Handoff</h3>
-          <p>Before our first session, we introduce ourselves alongside you on a brief call or doorway greeting so your parent feels completely at ease.</p>
-        </div>
-        <div class="info-card">
-          <h3>2. Unhurried Conversation</h3>
-          <p>Whether it is a 15–20 minute weekly phone call across Chennai or a 30–40 minute living-room visit in SSM Nagar, we follow their pace and interests.</p>
-        </div>
-        <div class="info-card">
-          <h3>3. 2-Minute Voice Note &amp; Summary</h3>
-          <p>Right after every session, you receive a calm WhatsApp voice note and short written summary covering mood, conversation highlights, and any practical needs spotted.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive WhatsApp Update Sample -->
-  <section id="whatsapp-sample" class="section-alt">
-    <div class="container">
-      <div class="section-head">
-        <h2>See What You Receive After Every Session</h2>
-        <p>Switch between our SSM Nagar Living-Room Visit update and our Chennai-Wide Call-Only update.</p>
-      </div>
-
-      <div class="sample-box">
-        <div class="tab-bar" role="tablist">
-          <button class="tab-btn active" id="tab-visit" onclick="switchSample('visit')">SSM Nagar Living-Room Visit</button>
-          <button class="tab-btn" id="tab-call" onclick="switchSample('call')">Chennai-Wide Call-Only</button>
-        </div>
-
-        <div class="wa-mock">
-          <div class="wa-bubble" id="sample-visit">
-            <div class="wa-meta">SSM Care &bull; Post-Visit Update (SSM Nagar)</div>
-            <p><strong>Arrival &amp; Departure:</strong> Checked in at 4:02 PM, wrapped up at 4:38 PM.</p>
-            <div class="audio-pill">
-              <div class="play-icon">&#9654;</div>
-              <div class="wave-bar"></div>
-              <span style="font-size:0.8rem; font-weight:600; color:#1B2C20;">2:04 Voice Note</span>
-            </div>
-            <p><strong>Session Summary:</strong> Uncle and Aunty were both relaxed and energetic today. We sat in the living room for 35 minutes talking about their garden plants and old Chennai neighborhood memories. Both looked well-rested and had evening tea during our chat.</p>
-            <p style="margin-top:8px;"><strong>Smart Handoff Note:</strong> Uncle mentioned his routine blood test is due next week. I have shared the direct home-collection contact for Neuberg Diagnostics below so you can book directly from your end.</p>
-            <div class="wa-time">4:41 PM ✓✓</div>
+          <div class="wa-panel" id="tab-escort">
+            <h3>SSM Care &bull; 3-Hour Hospital Escort (4 Live Milestones)</h3>
+            <p><strong>1. Arrival:</strong> Reached Hindu Mission Hospital Senior Citizen Helpdesk with signed Family Authorization Letter and medical folder.</p>
+            <p><strong>2. Consultation &amp; Billing:</strong> Doctor review completed; direct hospital payment link sent for your approval.</p>
+            <p><strong>3. Pharmacy &amp; Discharge:</strong> Updated prescription collected and cleared.</p>
+            <p><strong>4. Safe Return &amp; 30-Min Call:</strong> Dropped safely at home; follow-up comfort call completed 30 minutes after arrival.</p>
           </div>
-
-          <div class="wa-bubble" id="sample-call" style="display:none;">
-            <div class="wa-meta">SSM Care &bull; Weekly Check-In Summary (Chennai-Wide)</div>
-            <p><strong>Call Duration:</strong> 18 minutes (Completed on schedule)</p>
-            <div class="audio-pill">
-              <div class="play-icon">&#9654;</div>
-              <div class="wave-bar"></div>
-              <span style="font-size:0.8rem; font-weight:600; color:#1B2C20;">1:52 Voice Note</span>
-            </div>
-            <p><strong>Session Summary:</strong> Spoke with Aunty in Anna Nagar this morning. Her voice sounded cheerful and steady. She shared stories about the books she is reading this month and mentioned she slept well last night. No practical concerns came up today.</p>
-            <div class="wa-time">10:22 AM ✓✓</div>
+          <div class="wa-panel" id="tab-pulse">
+            <h3>SSM Care &bull; 1-Page Monthly Parent Wellness Pulse PDF (Last Working Day)</h3>
+            <p><strong>1. Call Completion:</strong> Total scheduled wellness calls completed during the month.</p>
+            <p><strong>2. Mood, Energy &amp; Appetite Trend:</strong> Calm monthly summary of daily check-in logs.</p>
+            <p><strong>3. Completed Labs &amp; Reviews:</strong> Fasting tests, doctor visits, and refills coordinated.</p>
+            <p><strong>4. Next Month Due Dates &amp; Receipt Log:</strong> Upcoming 30/60/90-day dates plus direct UPI receipt summary.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Pricing & Service Hours Dark Banner -->
-  <section id="pricing">
-    <div class="container">
-      <div class="section-head">
-        <h2>Simple, Transparent Plans</h2>
-        <p>Every plan covers up to 2 parents in the same home at no extra charge. Switch, pause, or cancel anytime.</p>
-      </div>
-
-      <div class="billing-toggle">
-        <div class="toggle-pill">
-          <button class="toggle-option active" id="btn-monthly" onclick="setBilling('monthly')">Monthly</button>
-          <button class="toggle-option" id="btn-quarterly" onclick="setBilling('quarterly')">3-Month Plan</button>
-        </div>
-        <span class="save-tag">Save 10% on 3 Months</span>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- Tier 1 -->
-        <div class="price-card">
-          <div>
-            <div class="zone-label">Anywhere in Chennai</div>
-            <h3>Essential Connect</h3>
-            <div class="price-amount" data-monthly="₹499" data-quarterly="₹1,349">₹499</div>
-            <div class="price-period" data-monthly="per month &bull; billed monthly" data-quarterly="for 3 months (₹449/mo)">per month &bull; billed monthly</div>
-            <ul class="feature-list">
-              <li>4 weekly check-in calls (15–20 min each)</li>
-              <li>2-min WhatsApp voice note after every call</li>
-              <li>Written WhatsApp summary &amp; Smart Handoffs</li>
-              <li>Covers up to 2 parents in the same home</li>
+    <section id="plans">
+      <div class="container">
+        <h2>Simple, Transparent Plans (Selaiyur &ndash; New Perungalathur &ndash; Tambaram &ndash; SSM Nagar)</h2>
+        <p class="section-sub">Each plan covers up to 2 parents living at the same address at no extra fee. Third-party lab, clinic, pharmacy, cab, and hospital fees are always paid directly by your family via official UPI links or portals&mdash;never marked up.</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="step-tag">Core Monthly Retainer</div>
+            <h3>Essential Care Plan (Alternate-Day Check-Ins)</h3>
+            <div class="price">&#8377;1,500 <span>/ month</span></div>
+            <div class="couple-note">Covers up to 2 parents at the same home (billed in INR)</div>
+            <ul class="clean">
+              <li><strong>3 warm wellness calls / week</strong> (Tamil or English, 5&ndash;10 min; mood, sleep, appetite &amp; tablet reminders)</li>
+              <li>Digital cycle tracking for 30/60/90-day fasting blood tests &amp; doctor reviews</li>
+              <li>Pre-visit lab ID check &amp; mandatory <strong>8:30 AM Breakfast Check Call</strong> on every scheduled fasting blood test</li>
+              <li><strong>2 routine coordinations / month</strong> (home lab sample pickup, clinic booking, or pharmacy refill; extra requests &#8377;150 each with prior &ldquo;WhatsApp YES&rdquo;)</li>
+              <li>1-Page Monthly Parent Wellness Pulse PDF sent to family on WhatsApp</li>
             </ul>
+            <a class="btn btn-secondary" href="#intro">Start Free Intro</a>
           </div>
-          <a href="#start" onclick="selectPlan('Essential Connect (Chennai Call-Only)')" class="btn btn-outline">Start Free Intro Call</a>
+          <div class="card featured">
+            <div class="step-tag">Most Popular</div>
+            <h3>Complete Peace-of-Mind Plan (Daily Check-Ins)</h3>
+            <div class="price">&#8377;2,000 <span>/ month</span></div>
+            <div class="couple-note">Covers up to 2 parents at the same home (billed in INR)</div>
+            <ul class="clean">
+              <li><strong>Daily warm wellness calls</strong> (Tamil or English, Mon&ndash;Sat; founder-led with a briefed standby caller for leave days, expanding to a dedicated 2-caller pair as the pod grows)</li>
+              <li>Priority fasting test protocol (pre-visit ID check + reminder + mandatory <strong>8:30 AM Breakfast Check Call</strong>)</li>
+              <li><strong>Up to 5 routine coordinations / month</strong> (labs, doctor reviews, pharmacy refills &amp; nurse/caretaker booking; extra requests &#8377;150 each with prior &ldquo;WhatsApp YES&rdquo;)</li>
+              <li>1-Page Monthly Parent Wellness Pulse PDF + priority daytime WhatsApp desk</li>
+            </ul>
+            <a class="btn btn-primary" href="#intro">Start Free Intro</a>
+          </div>
         </div>
 
-        <!-- Tier 2 -->
-        <div class="price-card featured">
-          <div class="popular-ribbon">Most Popular</div>
-          <div>
-            <div class="zone-label">SSM Nagar Only</div>
-            <h3>Comfort Conversation</h3>
-            <div class="price-amount" data-monthly="₹749" data-quarterly="₹1,999">₹749</div>
-            <div class="price-period" data-monthly="per month &bull; billed monthly" data-quarterly="for 3 months (₹666/mo)">per month &bull; billed monthly</div>
-            <ul class="feature-list">
-              <li><strong>1 monthly living-room visit</strong> (30–40 min, Fri or Sat 9:00 AM – 12:00 PM)</li>
-              <li><strong>4 weekly check-in calls</strong> (15–20 min)</li>
-              <li>Live arrival &amp; departure WhatsApp pings</li>
-              <li>2-min voice note &amp; summary after every session</li>
-              <li>Covers up to 2 parents in the same home</li>
-            </ul>
+        <h3 style="margin-top:34px; margin-bottom:14px;">On-Demand Escort &amp; Optional Add-Ons</h3>
+        <div class="grid-3">
+          <div class="card">
+            <div class="step-tag">On-Demand (Core Families)</div>
+            <h3>3-Hour Hospital Check-In / Escort</h3>
+            <div class="price" style="font-size:1.35rem;">&#8377;600 &ndash; &#8377;800 <span>/ 3-hr visit</span></div>
+            <p>Personal accompaniment at Be Well, Deepam, Annai Arul, Hindu Mission, or your preferred Chennai hospital using your signed Family Authorization Letter and prior &ldquo;WhatsApp YES.&rdquo; Extended waits or discharges beyond 3 hours are billed at <strong>&#8377;200/additional hour</strong> (approved on WhatsApp first). Cab and hospital fees paid directly by family.</p>
           </div>
-          <a href="#start" onclick="selectPlan('Comfort Conversation (SSM Nagar 1 Visit + Calls)')" class="btn btn-primary">Book Free Intro Visit</a>
+          <div class="card">
+            <div class="step-tag">Optional Add-On (Month 2+)</div>
+            <h3>Living Room Conversations (1-on-1 / Couple Visit)</h3>
+            <div class="price" style="font-size:1.35rem;">&#8377;499 &ndash; &#8377;699 <span>/ 60-min visit</span></div>
+            <p>Scheduled Tue/Thu/Sat afternoons (3:30&ndash;5:30 PM) with coordinator ID sent 30 minutes prior. Screen-free filter coffee banter, classic Tamil cinema or Carnatic music, reading aloud, and a 3-line warm update afterward.</p>
+          </div>
+          <div class="card">
+            <div class="step-tag">Optional Add-On (Month 2+)</div>
+            <h3>Seated Hand &amp; Shoulder Acupressure Relaxation</h3>
+            <div class="price" style="font-size:1.35rem;">&#8377;500 &ndash; &#8377;800 <span>/ 45-min session</span></div>
+            <p>Gentle, non-medical seated hand and shoulder relaxation via certified, gender-matched third-party practitioners (foot work excluded for diabetic foot safety). Requires &ldquo;WhatsApp YES,&rdquo; written doctor clearance, photo ID 30 mins prior, and a 30-minute post-visit comfort call.</p>
+          </div>
         </div>
 
-        <!-- Tier 3 -->
-        <div class="price-card">
-          <div>
-            <div class="zone-label">SSM Nagar Only</div>
-            <h3>Enhanced Presence</h3>
-            <div class="price-amount" data-monthly="₹999" data-quarterly="₹2,699">₹999</div>
-            <div class="price-period" data-monthly="per month &bull; billed monthly" data-quarterly="for 3 months (₹899/mo)">per month &bull; billed monthly</div>
-            <ul class="feature-list">
-              <li><strong>2 fortnightly living-room visits</strong> (30–40 min, Fri or Sat 9:00 AM – 12:00 PM)</li>
-              <li><strong>4 weekly check-in calls</strong> (15–20 min)</li>
-              <li>Live arrival &amp; departure WhatsApp pings</li>
-              <li>2-min voice notes + consolidated monthly overview</li>
-              <li>Covers up to 2 parents in the same home</li>
-            </ul>
-          </div>
-          <a href="#start" onclick="selectPlan('Enhanced Presence (SSM Nagar 2 Visits + Calls)')" class="btn btn-outline">Book Free Intro Visit</a>
+        <div class="note-box">
+          <strong>Hours, Billing &amp; Travel Pause:</strong> Scheduled calls, vendor briefings, and visits run <strong>Monday&ndash;Saturday, 8:00 AM &ndash; 6:30 PM IST</strong> (at 6:30 PM, WhatsApp points families to their printed Red Emergency Card). Retainers are prepaid in INR on the 1st of each month via UPI/bank transfer (non-GST micro-service; no lock-in contract). If your parents travel to visit you abroad, pause the plan with 5 days&#39; notice and carry unused weeks forward.
         </div>
       </div>
+    </section>
 
-      <!-- Restored Service Hours, Holidays & Zero-Loss Visit Guarantee Banner -->
-      <div class="dark-hours-banner">
-        <h3>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9CCC65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-          </svg>
-          <span>Service Hours, Holidays &amp; Zero-Loss Visit Guarantee</span>
-        </h3>
-        <div class="hours-cols">
-          <div class="hours-col">
-            <h4>Scheduled Hours &amp; Time Zones</h4>
-            <p>
-              Calls and visits run <strong>9:00 AM – 6:00 PM IST</strong>. WhatsApp updates are answered within 4 hours during <strong>8:00 AM – 8:00 PM IST</strong> (overnight NRI messages by 9:00 AM IST).
-            </p>
-          </div>
-          <div class="hours-col">
-            <h4>Public Holidays &amp; Family Visits</h4>
-            <p>
-              On major Chennai holidays—or whenever relatives are visiting your parents—we quietly pause and coordinate a new day in advance so family time is never interrupted.
-            </p>
-          </div>
-          <div class="hours-col">
-            <h4>Zero-Loss Visit Guarantee</h4>
-            <p>
-              You never lose a paid call or visit. If a session is rescheduled due to a holiday, doctor visit, or parent preference, we automatically carry it forward within the same billing cycle.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Restored About SSM Care Section -->
-  <section id="about" class="section-alt">
-    <div class="container">
-      <div class="about-wrap">
+    <section id="about">
+      <div class="container">
         <h2>About SSM Care</h2>
-        <p>
-          We are a small companionship circle built on one simple idea: <strong>elders feel better when someone spends a little time with them, calmly and without hurry.</strong>
-        </p>
-        <p>
-          We began right here in <strong>SSM Nagar</strong> with a quiet goal — to create a service that feels human, predictable, and respectful, whether we are visiting a neighbour's living room in SSM Nagar or calling parents across Chennai.
-        </p>
-        <blockquote class="about-quote">
-          “This is companionship, not caregiving.<br />
-          Connection, not surveillance.<br />
-          Warmth, not overwhelm.”
-        </blockquote>
-        <p style="margin-bottom:0;">
-          We keep our circle small, secular, and personal so your parents always speak with the exact same warm, familiar person — never a rotating call center.
-        </p>
+        <p class="section-sub">SSM Care is a founder-led, neighborhood-focused non-medical check-in and coordination service serving independent seniors across <strong>Selaiyur, New Perungalathur, Tambaram, and SSM Nagar</strong>.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Why the 5-km Cap Exists</h3>
+            <p>Keeping every route inside one South Suburban radius&mdash;and capping each pod at <strong>12 households</strong>&mdash;ensures morning calls never feel rushed and doorstep checks stay punctual.</p>
+          </div>
+          <div class="card">
+            <h3>Single Accountable Lead</h3>
+            <p>Run directly by <strong>Sathyakandan</strong> as your family&#39;s primary point of contact, working right alongside your trusted doctors, labs, and neighborhood pharmacies rather than replacing them.</p>
+          </div>
+          <div class="card">
+            <h3>Briefed Standby Handoffs</h3>
+            <p>On planned leave days, one briefed standby caller steps in using your parent&#39;s routine notes&mdash;and we notify your family on WhatsApp beforehand so no call feels unexpected.</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Strict Operational Safety Boundaries -->
-  <section id="safety">
-    <div class="container">
-      <div class="section-head">
+    <section id="safety">
+      <div class="container">
         <h2>Clear Safety Boundaries Protect Everyone</h2>
-        <p>By keeping our role strictly non-clinical and transparent, your parents stay safe and you maintain complete control.</p>
-      </div>
-
-      <div class="boundaries-grid">
-        <div class="bound-box">
-          <h3>What We Always Do</h3>
-          <ul class="bound-list do">
-            <li>Meet strictly in open living-room or common seating areas.</li>
-            <li>Respect secular, inclusive conversation—mirroring only what your parent brings up.</li>
-            <li>Offer zero-risk indoor courtesies (reading a printed letter aloud or picking up a pre-paid sealed parcel from apartment gate security).</li>
-            <li>Share direct contacts for established Chennai labs, pharmacies, or attendants privately on WhatsApp when a need arises.</li>
-          </ul>
-        </div>
-
-        <div class="bound-box">
-          <h3>What We Never Do</h3>
-          <ul class="bound-list dont">
-            <li>Never enter bedrooms/private rooms or hold spare house keys.</li>
-            <li>Never run outside errands, accompany to hospitals, or provide medical/nursing care.</li>
-            <li>Never touch mobile phones, banking apps, OTPs, or digital devices.</li>
-            <li>Never handle cash, UPI transfers, jewelry, or valuables.</li>
-          </ul>
+        <p class="section-sub">Our operating rules keep every clinical, payment, privacy, and household decision firmly in your family&#39;s hands.</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>How We Coordinate Safely</h3>
+            <ul class="clean">
+              <li><strong>Your Providers First (Tier-1):</strong> We coordinate with your existing family doctor, preferred hospital, and neighborhood pharmacy first, offering 2 vetted Tier-2 options only when needed.</li>
+              <li><strong>Timestamped &ldquo;WhatsApp YES&rdquo;:</strong> Every paid booking waits for written WhatsApp approval from the paying sponsor before proceeding.</li>
+              <li><strong>Doorstep ID + 30-Min Audit:</strong> Every visitor&#39;s photo ID is shared on WhatsApp 30 minutes before entry, followed by a check-in call 30 minutes after departure.</li>
+              <li><strong>Private Report Routing:</strong> Digital lab PDFs are shared strictly with the paying sponsor and doctor named in your signed Family Authorization Letter.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>How Your Family Stays in Control</h3>
+            <ul class="clean">
+              <li><strong>Your Doctor Handles Medical Advice:</strong> We log updates and share reports promptly, while your physician interprets sugar/HbA1c readings, diagnoses symptoms, and adjusts medicines or insulin.</li>
+              <li><strong>You Pay Providers Directly:</strong> Labs, pharmacies, cabs, and hospitals receive payment straight from you via official UPI links or portals&mdash;coordinators never hold cash.</li>
+              <li><strong>Your Home &amp; Phone Stay Private:</strong> Visits stay in common living areas; parents keep full control of spare house keys, mobile phones, and OTPs.</li>
+              <li><strong>Dedicated 24/7 Emergency Channels:</strong> For chest pain, stroke signs, severe falls, or unconsciousness, call <strong>108</strong> or the nearest 24/7 hospital ambulance immediately.</li>
+            </ul>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Restored Frequently Asked Questions -->
-  <section id="faq" class="section-alt">
-    <div class="container">
-      <div class="section-head">
+    <section id="faq">
+      <div class="container">
         <h2>Frequently Asked Questions</h2>
-        <p>Clear answers on how our calls, visits, and safety protocols work for your family.</p>
+        <details>
+          <summary>Which areas of Chennai do you currently serve?</summary>
+          <p>We operate in a single focused 5-km South Suburban pod covering Selaiyur, New Perungalathur, Tambaram, and SSM Nagar, capped at 12 households per pod so every call and optional doorstep visit stays prompt and personal.</p>
+        </details>
+        <details>
+          <summary>Does one plan cover both parents living in the same home?</summary>
+          <p>Yes. Both the Essential Care Plan (&#8377;1,500/month) and the Complete Peace-of-Mind Plan (&#8377;2,000/month) cover up to 2 parents at the same South Chennai address at no extra fee. Routine coordination caps (2/month or 5/month) are shared per household.</p>
+        </details>
+        <details>
+          <summary>What counts as one routine coordination?</summary>
+          <p>One completed task counts as one coordination&mdash;for example, scheduling a home fasting blood sample pickup, booking a clinic review slot, or arranging a pharmacy refill order. Additional requests are &#8377;150 each only after your timestamped &ldquo;WhatsApp YES.&rdquo;</p>
+        </details>
+        <details>
+          <summary>How are leave days handled so my parents don&#39;t ignore an unknown number?</summary>
+          <p>Before any leave day, we post the briefed standby caller&#39;s name and photo in your family WhatsApp group and remind your parents during the prior call so they know who is dialing.</p>
+        </details>
+        <details>
+          <summary>What if my parents are hesitant to speak with someone new at first?</summary>
+          <p>We begin with a 10-minute welcome call alongside you with zero pressure. Warm, non-clinical conversations help parents feel comfortable naturally.</p>
+        </details>
+        <details>
+          <summary>What happens if my parents don&#39;t answer a scheduled morning wellness call?</summary>
+          <p>We retry twice over 15 minutes and call the second phone, landline, or spouse. If still unanswered after 30 minutes, we contact your two designated local backup contacts (plus apartment gate security intercom when registered) and alert you immediately.</p>
+        </details>
+        <details>
+          <summary>How are lab tests, medicines, and hospital bills paid?</summary>
+          <p>Directly by your family. Providers send official UPI links or hospital portal bills straight to you, and we confirm bookings only after your timestamped &ldquo;YES&rdquo; on WhatsApp.</p>
+        </details>
+        <details>
+          <summary>What happens on Sundays, public holidays, or after 6:30 PM IST?</summary>
+          <p>Scheduled calls and coordinations run Monday&ndash;Saturday, 8:00 AM &ndash; 6:30 PM IST. After 6:30 PM and on Sundays, WhatsApp directs families to their printed Red Emergency Card (108, nearest 24/7 hospital ambulance, and local backup contacts), and routine messages are answered the next working morning by 9:00 AM IST.</p>
+        </details>
+        <details>
+          <summary>Can we pause or cancel if my parents travel abroad or plans change?</summary>
+          <p>Yes. Plans run month-to-month with no lock-in contract. If your parents travel to visit you, give us 5 days&#39; notice and we carry unused weeks forward to your next active month (prepaid monthly fees are carried forward rather than prorated as cash refunds).</p>
+        </details>
       </div>
+    </section>
 
-      <div class="faq-list">
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>1. Which areas do you serve for calls vs. living-room visits?</span>
-            <span class="faq-arrow">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            Our phone-based wellbeing circle (<strong>Essential Connect</strong> at ₹499/mo) is available for families anywhere across <strong>Chennai</strong>. In-person living-room visits (<strong>Comfort Conversation</strong> at ₹749/mo and <strong>Enhanced Presence</strong> at ₹999/mo) are exclusively for parents living in <strong>SSM Nagar</strong>. Every plan covers up to 2 parents in the same home.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>2. What if my parents are hesitant to talk to someone new at first?</span>
-            <span class="faq-arrow">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            That is completely natural. We start with a <strong>2-Minute Warm Handoff</strong> where you briefly introduce us as a friendly local acquaintance, followed by a free <strong>10-minute Intro Call</strong> (across Chennai) or <strong>Intro Visit</strong> (in SSM Nagar) with zero obligation. Because we never act like medical "caretakers," parents relax quickly.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>3. Do you run errands, handle cash, or help with mobile OTPs?</span>
-            <span class="faq-arrow">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            No. To keep every interaction completely safe and transparent, we maintain strict boundaries: no outside errands, no handling phones or devices, no OTPs, and no handling of cash or valuables. During SSM Nagar visits, we only offer zero-risk indoor micro-courtesies such as reading a printed letter aloud or dropping a sealed parcel at apartment gate security on our way out.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>4. How do updates work across time zones (US, UK, Europe, Singapore, UAE)?</span>
-            <span class="faq-arrow">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            All 2-minute voice notes, written updates, and arrival/departure pings are posted asynchronously in your family WhatsApp chat so you can check them whenever you wake up. Messages are answered within 4 hours during <strong>8:00 AM – 8:00 PM IST</strong> (overnight messages by 9:00 AM IST).
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>5. Is this an emergency medical or nursing service?</span>
-            <span class="faq-arrow">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            No. SSM Care is strictly non-clinical neighbour companionship and family coordination. In a medical emergency, families should immediately contact ambulance services or hospital emergency care.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" onclick="toggleFaq(this)">
-            <span>6. What happens if my parents don't answer the phone or open the door?</span>
-            <span class="faq-arrow">&#9662;</span>
-          </button>
-          <div class="faq-answer">
-            If your parents do not respond to our scheduled call or doorbell within 10 minutes, we immediately alert you and your designated local emergency contact or apartment security. For safety and privacy, we never hold spare keys or force entry.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Start / WhatsApp Inquiry -->
-  <section id="start">
-    <div class="container">
-      <div class="section-head">
+    <section id="intro">
+      <div class="container">
         <h2>Schedule Your Free 10-Minute Intro</h2>
-        <p>Share a few details below to open a pre-filled WhatsApp message—no payment required to start.</p>
-      </div>
-
-      <div class="inquiry-card">
-        <form onsubmit="sendWhatsApp(event)">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="yourName">Your Name</label>
-              <input type="text" id="yourName" placeholder="e.g., Karthik / Meera" required />
-            </div>
-            <div class="form-group">
-              <label for="bookingFor">Who is booking?</label>
-              <select id="bookingFor">
-                <option value="NRI / Out-of-Station Family">NRI / Out-of-Station Child</option>
-                <option value="Chennai Resident Family">Chennai Local Family</option>
-                <option value="Self (Senior Citizen)">Senior Booking for Myself</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="area">Parent's Area in Chennai</label>
-              <input type="text" id="area" placeholder="e.g., SSM Nagar / Anna Nagar / Adyar" required />
-            </div>
-            <div class="form-group">
-              <label for="planSelect">Preferred Plan</label>
-              <select id="planSelect">
-                <option value="Comfort Conversation (SSM Nagar 1 Visit + Calls)">Comfort Conversation — ₹749/mo (SSM Nagar)</option>
-                <option value="Essential Connect (Chennai Call-Only)">Essential Connect — ₹499/mo (All Chennai)</option>
-                <option value="Enhanced Presence (SSM Nagar 2 Visits + Calls)">Enhanced Presence — ₹999/mo (SSM Nagar)</option>
-              </select>
-            </div>
-            <div class="form-group full">
-              <label for="notes">Anything helpful to know? (Optional)</label>
-              <textarea id="notes" rows="3" placeholder="Preferred language (Tamil/English), best time for a 10-minute intro chat, or 1 vs 2 parents..."></textarea>
-            </div>
+        <p class="section-sub">Message &ldquo;PILOT&rdquo; or send the quick form below to open a pre-filled WhatsApp chat&mdash;we&#39;ll send the 1-page onboarding and Family Authorization Letter directly on WhatsApp.</p>
+        <div class="grid-2">
+          <div class="card">
+            <form class="intake" id="wa-form">
+              <div>
+                <label for="name">Your Name</label>
+                <input id="name" type="text" required placeholder="Your full name">
+              </div>
+              <div>
+                <label for="role">Who is booking?</label>
+                <select id="role">
+                  <option>NRI / Out-of-Station Child</option>
+                  <option>Chennai Local Family</option>
+                  <option>Senior Booking for Myself</option>
+                </select>
+              </div>
+              <div>
+                <label for="area">Parent&#39;s Neighborhood</label>
+                <input id="area" type="text" placeholder="Selaiyur / New Perungalathur / Tambaram / SSM Nagar">
+              </div>
+              <div>
+                <label for="plan">Preferred Plan</label>
+                <select id="plan">
+                  <option>Complete Peace-of-Mind Plan &mdash; &#8377;2,000/mo (Selaiyur / New Perungalathur / Tambaram / SSM Nagar)</option>
+                  <option>Essential Care Plan &mdash; &#8377;1,500/mo (Selaiyur / New Perungalathur / Tambaram / SSM Nagar)</option>
+                </select>
+              </div>
+              <div>
+                <label for="notes">Anything helpful to know? (Optional)</label>
+                <textarea id="notes" rows="3" placeholder="Preferred language, time zone, 1 or 2 parents, or upcoming lab date"></textarea>
+              </div>
+              <button class="btn btn-primary" type="submit">Continue on WhatsApp</button>
+            </form>
           </div>
-          <button type="submit" class="btn btn-primary" style="width:100%;">Continue on WhatsApp</button>
-        </form>
+          <div class="card">
+            <h3>Direct Contact</h3>
+            <p><strong>Website:</strong><br><a href="https://ssm-care.github.io">https://ssm-care.github.io</a></p>
+            <p><strong>Founder:</strong><br>Sathyakandan</p>
+            <p><strong>WhatsApp &amp; Phone:</strong><br><a href="https://wa.me/918754030481">+91 87540 30481</a></p>
+            <p><strong>Email:</strong><br><a href="mailto:ssmcare.chennai@gmail.com">ssmcare.chennai@gmail.com</a></p>
+            <p><strong>Active Service Zone:</strong><br>Selaiyur &bull; New Perungalathur &bull; Tambaram &bull; SSM Nagar (12-household pod)</p>
+            <p><strong>Operating Hours:</strong><br>Monday &ndash; Saturday, 8:00 AM &ndash; 6:30 PM IST</p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Restored Contact Info Strip -->
-  <div class="contact-band">
-    <div class="contact-card">
-      <div class="contact-col">
-        <div class="c-label">WhatsApp &amp; Phone</div>
-        <div class="c-value">+91 87540 30481</div>
-      </div>
-      <div class="contact-col">
-        <div class="c-label">Email</div>
-        <div class="c-value">ssmcare.chennai@gmail.com</div>
-      </div>
-      <div class="contact-col">
-        <div class="c-label">Coverage</div>
-        <div class="c-value">Calls: All Chennai &bull; Visits: SSM Nagar</div>
-      </div>
-      <div class="contact-col">
-        <div class="c-label">Support Hours</div>
-        <div class="c-value">8:00 AM – 8:00 PM IST</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Restored Dark Footer with Leaf Logo & Navigation -->
   <footer>
-    <div class="footer-brand">
-      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://w3.org" aria-hidden="true">
-        <path d="M7 27C10 21 15 14 25 6" stroke="#A5D6A7" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M12 20C8 19 6 15 7 12C11 12 13 15 12 20Z" fill="#8BC34A"/>
-        <path d="M17 14C13 13 12 9 13 6C17 6 19 10 17 14Z" fill="#AED581"/>
-        <path d="M15 18C19 19 23 17 24 14C20 13 17 14 15 18Z" fill="#7CB342"/>
-        <path d="M20 12C23 13 26 11 27 8C24 7 21 9 20 12Z" fill="#C5E1A5"/>
-      </svg>
-      <span>SSM Care</span>
+    <div class="container">
+      <p><strong>SSM Care</strong> (<a href="https://ssm-care.github.io">https://ssm-care.github.io</a>) &mdash; Daytime wellness calls &amp; non-medical care coordination in South Chennai.</p>
+      <p>Companionship &amp; coordination, not clinical caregiving &bull; Connection, not surveillance &bull; Not a medical or 24/7 emergency service (call 108 in emergencies).</p>
+      <p>&copy; 2026 SSM Care &bull; All rights reserved.</p>
     </div>
-    <p class="footer-tagline">
-      Gentle connection for elders. Predictable clarity for families. Wellbeing calls across Chennai &amp; living-room visits in SSM Nagar.
-    </p>
-    <div class="footer-nav">
-      <a href="#pricing">Plans &amp; Pricing</a>
-      <a href="#whatsapp-sample">Sample Update</a>
-      <a href="#how-it-works">How It Works</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-    </div>
-    <p class="footer-boundaries">
-      Companionship, not caregiving &bull; Connection, not surveillance &bull; Not a medical or emergency service
-    </p>
-    <p class="footer-copy">
-      &copy; 2026 SSM Care. All rights reserved.
-    </p>
   </footer>
 
   <script>
-    // Replace with your active SSM Care WhatsApp number (country code + number, no + or spaces)
-    const SSM_WHATSAPP_NUMBER = "919840000000";
-
-    function switchSample(type) {
-      const visitBox = document.getElementById("sample-visit");
-      const callBox = document.getElementById("sample-call");
-      const tabVisit = document.getElementById("tab-visit");
-      const tabCall = document.getElementById("tab-call");
-
-      if (type === "visit") {
-        visitBox.style.display = "block";
-        callBox.style.display = "none";
-        tabVisit.classList.add("active");
-        tabCall.classList.remove("active");
-      } else {
-        visitBox.style.display = "none";
-        callBox.style.display = "block";
-        tabCall.classList.add("active");
-        tabVisit.classList.remove("active");
-      }
-    }
-
-    function setBilling(cycle) {
-      const btnM = document.getElementById("btn-monthly");
-      const btnQ = document.getElementById("btn-quarterly");
-      const amounts = document.querySelectorAll(".price-amount");
-      const periods = document.querySelectorAll(".price-period");
-
-      if (cycle === "monthly") {
-        btnM.classList.add("active");
-        btnQ.classList.remove("active");
-      } else {
-        btnQ.classList.add("active");
-        btnM.classList.remove("active");
-      }
-
-      amounts.forEach(el => {
-        el.textContent = el.getAttribute("data-" + cycle);
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+        document.querySelectorAll('.wa-panel').forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('active');
       });
+    });
 
-      periods.forEach(el => {
-        el.textContent = el.getAttribute("data-" + cycle);
-      });
-    }
-
-    function selectPlan(planName) {
-      const select = document.getElementById("planSelect");
-      for (let i = 0; i < select.options.length; i++) {
-        if (select.options[i].value === planName) {
-          select.selectedIndex = i;
-          break;
-        }
-      }
-    }
-
-    function toggleFaq(btn) {
-      const item = btn.parentElement;
-      item.classList.toggle("closed");
-    }
-
-    function sendWhatsApp(event) {
-      event.preventDefault();
-      const name = document.getElementById("yourName").value.trim();
-      const who = document.getElementById("bookingFor").value;
-      const area = document.getElementById("area").value.trim();
-      const plan = document.getElementById("planSelect").value;
-      const notes = document.getElementById("notes").value.trim();
-
-      let msg = `Hi SSM Care, I'd like to book a free 10-minute intro.\n\n` +
-                `*Name:* ${name}\n` +
-                `*Booking As:* ${who}\n` +
-                `*Chennai Area:* ${area}\n` +
-                `*Plan Interest:* ${plan}`;
-
-      if (notes) {
-        msg += `\n*Notes:* ${notes}`;
-      }
-
-      const url = `https://wa.me/918754030481?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    document.getElementById('wa-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name').value.trim();
+      var role = document.getElementById('role').value;
+      var area = document.getElementById('area').value.trim() || 'South Chennai';
+      var plan = document.getElementById('plan').value;
+      var notes = document.getElementById('notes').value.trim();
+      var msg = 'PILOT - SSM Care (https://ssm-care.github.io)%0A'
+        + 'Name: ' + encodeURIComponent(name) + '%0A'
+        + 'Booking as: ' + encodeURIComponent(role) + '%0A'
+        + 'Area: ' + encodeURIComponent(area) + '%0A'
+        + 'Plan: ' + encodeURIComponent(plan)
+        + (notes ? '%0ANotes: ' + encodeURIComponent(notes) : '');
+      window.open('https://wa.me/918754030481?text=' + msg, '_blank', 'noopener');
+    });
   </script>
 </body>
 </html>
