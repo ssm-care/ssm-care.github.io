@@ -561,6 +561,19 @@
       border-color: var(--primary);
     }
 
+    .form-helper {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .form-helper a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
     .contact-list {
       list-style: none;
       font-size: 14.5px;
@@ -952,10 +965,10 @@
         </div>
 
         <div class="grid-2">
-          <form class="form-card" id="waForm">
+          <div class="form-card" id="waForm">
             <div class="form-group">
-              <label for="bookerName">Your Name</label>
-              <input type="text" id="bookerName" placeholder="e.g., Karthik Subramanian" required />
+              <label for="bookerName">Your Name (Optional)</label>
+              <input type="text" id="bookerName" placeholder="e.g., Karthik Subramanian" />
             </div>
 
             <div class="form-group">
@@ -990,8 +1003,11 @@
               <textarea id="notes" rows="3" placeholder="e.g., Both parents at home, monthly fasting sugar test, US Eastern time zone"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width:100%;">Continue on WhatsApp</button>
-          </form>
+            <a id="waSubmitLink" href="https://wa.me/918754030481?text=Hi%20Sathyakandan%2C%20PILOT%20intro%20request%20for%20SSM%20Care." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Continue on WhatsApp</a>
+            <div class="form-helper">
+              Opens WhatsApp directly to <strong>+91 87540 30481</strong>. <a id="waCopyBtn" href="#intro">Copy message instead</a>
+            </div>
+          </div>
 
           <div class="card">
             <h3>Direct Contact</h3>
@@ -1019,25 +1035,67 @@
   </footer>
 
   <script>
-    document.getElementById("waForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = document.getElementById("bookerName").value.trim() || "Family";
-      var role = document.getElementById("bookerRole").value;
-      var area = document.getElementById("neighborhood").value;
-      var plan = document.getElementById("planChoice").value;
-      var notes = document.getElementById("notes").value.trim();
+    function buildWaMessage() {
+      var nameEl = document.getElementById("bookerName");
+      var roleEl = document.getElementById("bookerRole");
+      var areaEl = document.getElementById("neighborhood");
+      var planEl = document.getElementById("planChoice");
+      var notesEl = document.getElementById("notes");
 
-      var msg = "Hi Sathyakandan, PILOT intro request from " + name +
+      var name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "Family";
+      var role = roleEl ? roleEl.value : "NRI / Out-of-Station Child";
+      var area = areaEl ? areaEl.value : "Selaiyur";
+      var plan = planEl ? planEl.value : "Complete Peace-of-Mind Plan — ₹2,000/mo";
+      var notes = notesEl ? notesEl.value.trim() : "";
+
+      return "Hi Sathyakandan, PILOT intro request from " + name +
         " (" + role + ").
 Neighborhood: " + area +
         "
 Preferred Plan: " + plan +
         (notes ? "
 Notes: " + notes : "");
+    }
 
-      var url = "https://wa.me/918754030481?text=" + encodeURIComponent(msg);
-      window.open(url, "_blank", "noopener");
+    function updateWaLink() {
+      var link = document.getElementById("waSubmitLink");
+      if (!link) return;
+      var msg = buildWaMessage();
+      link.href = "https://wa.me/918754030481?text=" + encodeURIComponent(msg);
+    }
+
+    ["bookerName", "bookerRole", "neighborhood", "planChoice", "notes"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", updateWaLink);
+        el.addEventListener("change", updateWaLink);
+      }
     });
+
+    updateWaLink();
+
+    var waLink = document.getElementById("waSubmitLink");
+    if (waLink) {
+      waLink.addEventListener("click", function () {
+        updateWaLink();
+      });
+    }
+
+    var copyBtn = document.getElementById("waCopyBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var msg = buildWaMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            copyBtn.textContent = "Copied! Paste in WhatsApp (+91 87540 30481)";
+            setTimeout(function () {
+              copyBtn.textContent = "Copy message instead";
+            }, 3500);
+          });
+        }
+      });
+    }
   </script>
 </body>
 </html>
